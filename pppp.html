@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche Panamera - Поколения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --porsche-red: #e00000;
+            --background-dark: #0a0a0a;
+            --card-bg: #151515;
+            --text-light: #f0f0f0;
+            --text-gray: #bbbbbb;
+            --border-color: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-gray);
+            background-color: var(--background-dark);
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px 0;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--porsche-red), transparent);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        h1:hover {
+            opacity: 0.9;
+        }
+
+        h1 span {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        h1:hover span {
+            color: var(--porsche-red);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 15px auto 0;
+            font-weight: 300;
+        }
+
+        .generations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .generation-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .generation-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            border-color: rgba(224, 0, 0, 0.4);
+        }
+
+        .generation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--porsche-red);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .generation-card:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .generation-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .generation-card:hover .generation-img {
+            transform: scale(1.05);
+        }
+
+        .generation-info {
+            padding: 30px;
+            text-align: center;
+            background: rgba(20, 20, 20, 0.9);
+        }
+
+        .generation-name {
+            font-size: 2.0rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .generation-card:hover .generation-name {
+            color: var(--porsche-red);
+        }
+
+        .generation-years {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin: 10px 0;
+            color: var(--text-gray);
+        }
+
+        .generation-acceleration {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--porsche-red);
+            margin-top: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .details-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            display: none;
+            border: 1px solid var(--border-color);
+        }
+
+        .details-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .details-title {
+            font-size: 2.8rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .details-years {
+            font-size: 1.8rem;
+            color: var(--porsche-red);
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        .details-specs {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .spec-item {
+            text-align: center;
+            min-width: 180px;
+            padding: 15px;
+        }
+
+        .spec-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--porsche-red);
+            margin: 8px 0;
+            line-height: 1.2;
+        }
+
+        .spec-label {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: auto;
+            padding: 25px 0;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-content {
+            flex: 1;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .footer-images {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .footer-image-left,
+        .footer-image-right {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .footer-image-right {
+            cursor: pointer;
+        }
+
+        .footer-image-right:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        /* Loading animation for images */
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .generation-img, .gallery-img {
+            background: linear-gradient(90deg, #151515 25%, #1a1a1a 50%, #151515 75%);
+            background-size: 200% 100%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Authors page */
+        .authors-page {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            display: none;
+            border: 1px solid var(--border-color);
+        }
+
+        .authors-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .authors-title {
+            font-size: 2.8rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .authors-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .author-item {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--porsche-red);
+        }
+
+        .author-name {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .author-role {
+            font-size: 1.2rem;
+            color: var(--porsche-red);
+            margin-bottom: 15px;
+        }
+
+        .author-description {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .details-specs {
+                gap: 30px;
+            }
+            
+            .spec-value {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.6rem;
+            }
+            
+            .subtitle {
+                font-size: 1.15rem;
+            }
+            
+            .generations-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .generation-img {
+                height: 240px;
+            }
+            
+            .details-page {
+                padding: 25px;
+            }
+            
+            .details-title {
+                font-size: 2.3rem;
+            }
+            
+            .details-years {
+                font-size: 1.6rem;
+            }
+            
+            .details-specs {
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .gallery-img {
+                height: 190px;
+            }
+            
+            .footer-images {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer-image-left,
+            .footer-image-right {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h1 span {
+                font-size: 0.95em;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .generation-name {
+                font-size: 1.7rem;
+            }
+            
+            .generation-years {
+                font-size: 1.25rem;
+            }
+            
+            .generation-acceleration {
+                font-size: 1.6rem;
+            }
+            
+            .details-title {
+                font-size: 2rem;
+            }
+            
+            .details-years {
+                font-size: 1.5rem;
+            }
+            
+            .spec-value {
+                font-size: 2rem;
+            }
+            
+            .spec-label {
+                font-size: 1rem;
+            }
+            
+            .gallery-img {
+                height: 170px;
+            }
+            
+            .generation-info {
+                padding: 22px 15px;
+            }
+            
+            .footer-image-left,
+            .footer-image-right {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span>PO</span>RSCHE PANAMERA</h1>
+        <p class="subtitle">There is no substitute.</p>
+    </header>
+
+    <main>
+        <!-- Homepage with three generations -->
+        <section id="home-page" class="generations-container">
+            <div class="generation-card" data-gen="1">
+                <img src="images/panamera_gen1.jpg" alt="Porsche Panamera первое поколение" class="generation-img">
+                <div class="generation-info">
+                    <h2 class="generation-name">G70</h2>
+                    <p class="generation-years">2009–2016</p>
+                    <p class="generation-acceleration">4.2 секунды</p>
+                </div>
+            </div>
+            
+            <div class="generation-card" data-gen="2">
+                <img src="images/panamera_gen2.jpg" alt="Porsche Panamera второе поколение" class="generation-img">
+                <div class="generation-info">
+                    <h2 class="generation-name">G71</h2>
+                    <p class="generation-years">2016–2023</p>
+                    <p class="generation-acceleration">3.3 секунды</p>
+                </div>
+            </div>
+            
+            <div class="generation-card" data-gen="3">
+                <img src="images/panamera_gen3.jpg" alt="Porsche Panamera третье поколение" class="generation-img">
+                <div class="generation-info">
+                    <h2 class="generation-name">G72</h2>
+                    <p class="generation-years">2023–настоящее время</p>
+                    <p class="generation-acceleration">3.0 секунды</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Details pages for each generation -->
+        <section id="generation1-details" class="details-page">
+            <div class="details-header">
+                <h1 class="details-title">Porsche Panamera (первое поколение)</h1>
+                <p class="details-years">2009–2016</p>
+            </div>
+            
+            <div class="details-specs">
+                <div class="spec-item">
+                    <div class="spec-value">4.2</div>
+                    <div class="spec-label">секунды до 100 км/ч</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">2009</div>
+                    <div class="spec-label">начало производства</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">2016</div>
+                    <div class="spec-label">окончание производства</div>
+                </div>
+            </div>
+            
+            <div class="gallery">
+                <img src="images/g1-detail1.jpg" alt="Porsche Panamera G1 вид спереди" class="gallery-img">
+                <img src="images/g1-detail2.jpg" alt="Porsche Panamera G1 вид сбоку" class="gallery-img">
+                <img src="images/g1-detail3.jpg" alt="Porsche Panamera G1 салон" class="gallery-img">
+                <img src="images/g1-detail4.jpg" alt="Porsche Panamera G1 вид сзади" class="gallery-img">
+            </div>
+        </section>
+        
+        <section id="generation2-details" class="details-page">
+            <div class="details-header">
+                <h1 class="details-title">Porsche Panamera (второе поколение)</h1>
+                <p class="details-years">2016–2023</p>
+            </div>
+            
+            <div class="details-specs">
+                <div class="spec-item">
+                    <div class="spec-value">3.3</div>
+                    <div class="spec-label">секунды до 100 км/ч</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">2016</div>
+                    <div class="spec-label">начало производства</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">2023</div>
+                    <div class="spec-label">окончание производства</div>
+                </div>
+            </div>
+            
+            <div class="gallery">
+                <img src="images/g2-detail1.jpg" alt="Porsche Panamera G2 вид спереди" class="gallery-img">
+                <img src="images/g2-detail2.jpg" alt="Porsche Panamera G2 вид сбоку" class="gallery-img">
+                <img src="images/g2-detail3.jpg" alt="Porsche Panamera G2 салон" class="gallery-img">
+                <img src="images/g2-detail4.jpg" alt="Porsche Panamera G2 вид сзади" class="gallery-img">
+            </div>
+        </section>
+        
+        <section id="generation3-details" class="details-page">
+            <div class="details-header">
+                <h1 class="details-title">Porsche Panamera (третье поколение)</h1>
+                <p class="details-years">2023–настоящее время</p>
+            </div>
+            
+            <div class="details-specs">
+                <div class="spec-item">
+                    <div class="spec-value">3.0</div>
+                    <div class="spec-label">секунды до 100 км/ч</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">2023</div>
+                    <div class="spec-label">начало производства</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">в производстве</div>
+                </div>
+            </div>
+            
+            <div class="gallery">
+                <img src="images/g3-detail1.jpg" alt="Porsche Panamera G3 вид спереди" class="gallery-img">
+                <img src="images/g3-detail2.jpg" alt="Porsche Panamera G3 вид сбоку" class="gallery-img">
+                <img src="images/g3-detail3.jpg" alt="Porsche Panamera G3 салон" class="gallery-img">
+                <img src="images/g3-detail4.jpg" alt="Porsche Panamera G3 вид сзади" class="gallery-img">
+            </div>
+        </section>
+        
+        <!-- Authors page -->
+        <section id="authors-page" class="authors-page">
+            <div class="authors-header">
+                <h1 class="authors-title">Creators</h1>
+            </div>
+            
+            <div class="authors-list">
+                <div class="author-item">
+                    <h2 class="author-name">Musanov Daniil</h2>
+                    <p class="author-role">Author</p>
+                    <p class="author-description">
+                        Физмат
+                    </p>
+                </div>
+                
+                <div class="author-item">
+                    <h2 class="author-name">qwen.ai</h2>
+                    <p class="author-role">Collaborator</p>
+                    <p class="author-description">
+                       Просто крутой мужик
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-images">
+            <!-- Левое изображение -->
+            <img src="images/left_image.jpg" alt="Левое изображение" class="footer-image-left">
+            
+           
+            
+            <!-- Правое изображение (кликабельное) -->
+            <img src="images/right_image.png" alt="Правое изображение" class="footer-image-right" id="authors-link">
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get all generation cards
+            const generationCards = document.querySelectorAll('.generation-card');
+            
+            // Get all details pages
+            const detailsPages = document.querySelectorAll('.details-page');
+            
+            // Get home page section
+            const homePage = document.getElementById('home-page');
+            
+            // Get the Porsche logo/header
+            const porscheLogo = document.querySelector('h1');
+            
+            // Get authors page
+            const authorsPage = document.getElementById('authors-page');
+            
+            // Get authors link in footer
+            const authorsLink = document.getElementById('authors-link');
+            
+            // Add click event to each generation card
+            generationCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const genNumber = card.getAttribute('data-gen');
+                    
+                    // Hide home page and authors page
+                    homePage.style.display = 'none';
+                    authorsPage.style.display = 'none';
+                    
+                    // Hide all details pages
+                    detailsPages.forEach(page => {
+                        page.style.display = 'none';
+                    });
+                    
+                    // Show selected generation details
+                    document.getElementById(`generation${genNumber}-details`).style.display = 'block';
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Make the Porsche logo clickable to return home
+            porscheLogo.addEventListener('click', () => {
+                // Hide all details pages and authors page
+                detailsPages.forEach(page => {
+                    page.style.display = 'none';
+                });
+                authorsPage.style.display = 'none';
+                
+                // Show home page
+                homePage.style.display = 'grid';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+            
+            // Make right footer image clickable to show authors page
+            authorsLink.addEventListener('click', () => {
+                // Hide home page and details pages
+                homePage.style.display = 'none';
+                detailsPages.forEach(page => {
+                    page.style.display = 'none';
+                });
+                
+                // Show authors page
+                authorsPage.style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+            
+            // Set initial state - show home page, hide everything else
+            detailsPages.forEach(page => {
+                page.style.display = 'none';
+            });
+            authorsPage.style.display = 'none';
+            homePage.style.display = 'grid';
+            
+            // Add click effect to gallery images
+            document.querySelectorAll('.gallery-img').forEach(img => {
+                img.addEventListener('click', (e) => {
+                    // Create a full-screen preview
+                    const overlay = document.createElement('div');
+                    overlay.style.position = 'fixed';
+                    overlay.style.top = '0';
+                    overlay.style.left = '0';
+                    overlay.style.width = '100%';
+                    overlay.style.height = '100%';
+                    overlay.style.backgroundColor = 'rgba(0,0,0,0.95)';
+                    overlay.style.display = 'flex';
+                    overlay.style.justifyContent = 'center';
+                    overlay.style.alignItems = 'center';
+                    overlay.style.zIndex = '1000';
+                    overlay.style.cursor = 'pointer';
+                    
+                    const fullImg = document.createElement('img');
+                    fullImg.src = e.target.src;
+                    fullImg.style.maxWidth = '90%';
+                    fullImg.style.maxHeight = '90%';
+                    fullImg.style.boxShadow = '0 0 30px rgba(224,0,0,0.5)';
+                    
+                    overlay.appendChild(fullImg);
+                    document.body.appendChild(overlay);
+                    
+                    // Close when clicking anywhere
+                    overlay.addEventListener('click', () => {
+                        document.body.removeChild(overlay);
+                    });
+                    
+                    // Prevent body scrolling
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Restore scrolling when overlay is removed
+                    overlay.addEventListener('click', () => {
+                        document.body.style.overflow = 'auto';
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
